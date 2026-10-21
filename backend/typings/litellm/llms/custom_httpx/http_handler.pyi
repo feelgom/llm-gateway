@@ -1,0 +1,6 @@
+import httpx
+
+class AsyncHTTPHandler:
+    def __init__(self, timeout: float | httpx.Timeout | None = None) -> None: ...
+    client: httpx.AsyncClient
+    async def close(self) -> None: ...

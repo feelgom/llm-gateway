@@ -1,0 +1,7 @@
+packages:
+  - infra
+  - router
+  - web
+engineStrict: true
+allowBuilds:
+  esbuild: true

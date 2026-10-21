@@ -1,0 +1,223 @@
+{
+  "secret": "sk-gw-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "now": 1800000000,
+  "records": {
+    "key": {
+      "keyId": "key",
+      "orgId": "org",
+      "teamId": "team",
+      "ownerUserSub": "user",
+      "name": "Key",
+      "allowedModels": [
+        "model"
+      ],
+      "expiresAt": "2099-01-01T00:00:00Z",
+      "enabled": true,
+      "policyVersion": 1,
+      "version": 1,
+      "digest": "7adce09ea0d2053757fbad9f83c6ad516efa23ecda8cc95b1530745ace6d0f3e"
+    },
+    "org": {
+      "orgId": "org",
+      "name": "Org",
+      "enabled": true,
+      "version": 1,
+      "ownerCount": 1
+    },
+    "member": {
+      "orgId": "org",
+      "userSub": "user",
+      "role": "member",
+      "enabled": true,
+      "version": 1,
+      "teamMemberships": [
+        {
+          "teamId": "team",
+          "isAdmin": false,
+          "enabled": true,
+          "version": 1
+        }
+      ]
+    },
+    "team": {
+      "orgId": "org",
+      "teamId": "team",
+      "name": "Team",
+      "enabled": true,
+      "version": 1
+    }
+  },
+  "cases": [
+    {"name":"invalid_calendar_expiry","target":"key","changes":{"expiresAt":"2099-02-30T00:00:00Z"},"status":503},
+    {
+      "name": "valid",
+      "status": 200
+    },
+    {
+      "name": "missing_key",
+      "target": "key",
+      "remove": true,
+      "status": 401
+    },
+    {
+      "name": "disabled_key",
+      "target": "key",
+      "changes": {
+        "enabled": false
+      },
+      "status": 401
+    },
+    {
+      "name": "expired_key",
+      "target": "key",
+      "changes": {
+        "expiresAt": "2027-01-15T08:00:00Z"
+      },
+      "status": 401
+    },
+    {
+      "name": "digest_mismatch",
+      "target": "key",
+      "changes": {
+        "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status": 401
+    },
+    {
+      "name": "malformed_key",
+      "target": "key",
+      "changes": {
+        "enabled": "yes"
+      },
+      "status": 503
+    },
+    {
+      "name": "disabled_member",
+      "target": "member",
+      "changes": {
+        "enabled": false
+      },
+      "status": 403
+    },
+    {
+      "name": "missing_member",
+      "target": "member",
+      "remove": true,
+      "status": 403
+    },
+    {
+      "name": "disabled_org",
+      "target": "org",
+      "changes": {
+        "enabled": false
+      },
+      "status": 403
+    },
+    {
+      "name": "disabled_team",
+      "target": "team",
+      "changes": {
+        "enabled": false
+      },
+      "status": 403
+    },
+    {
+      "name": "missing_team",
+      "target": "team",
+      "remove": true,
+      "status": 403
+    },
+    {
+      "name": "cross_org_team",
+      "target": "team",
+      "changes": {
+        "orgId": "other"
+      },
+      "status": 403
+    },
+    {
+      "name": "mismatched_member",
+      "target": "member",
+      "changes": {
+        "userSub": "other"
+      },
+      "status": 403
+    },
+    {
+      "name": "removed_membership",
+      "target": "member",
+      "changes": {
+        "teamMemberships": []
+      },
+      "status": 403
+    },
+    {
+      "name": "disabled_membership",
+      "target": "member",
+      "changes": {
+        "teamMemberships": [
+          {
+            "teamId": "team",
+            "isAdmin": false,
+            "enabled": false,
+            "version": 1
+          }
+        ]
+      },
+      "status": 403
+    },
+    {
+      "name": "malformed_member",
+      "target": "member",
+      "changes": {
+        "version": "1"
+      },
+      "status": 503
+    },
+    {
+      "name": "duplicate_membership",
+      "target": "member",
+      "changes": {
+        "teamMemberships": [
+          {
+            "teamId": "team",
+            "isAdmin": false,
+            "enabled": true,
+            "version": 1
+          },
+          {
+            "teamId": "team",
+            "isAdmin": false,
+            "enabled": true,
+            "version": 1
+          }
+        ]
+      },
+      "status": 503
+    },
+    {
+      "name": "malformed_team",
+      "target": "team",
+      "changes": {
+        "teamId": 8
+      },
+      "status": 503
+    },
+    {
+      "name": "unexpected_field",
+      "target": "org",
+      "changes": {
+        "isTrusted": true
+      },
+      "status": 503
+    },
+    {
+      "name": "naive_expiry",
+      "target": "key",
+      "changes": {
+        "expiresAt": "2099-01-01"
+      },
+      "status": 503
+    }
+  ]
+}

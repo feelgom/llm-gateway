@@ -1,0 +1,295 @@
+{
+  "region": "ap-northeast-1",
+  "currency": "USD",
+  "freeTierOrCreditsApplied": false,
+  "cloudfrontViewerRegion": "Japan",
+  "activeVmHours": 200,
+  "extraBaselineFraction": 0.05,
+  "requests": 13200,
+  "monthHours": 730,
+  "monthlyLimitUsd": 50,
+  "pricingRetrievedAt": "2026-10-20T08:40:38.417820+00:00",
+  "pricingVerification": ".omo/evidence/serverless-llm-gateway/resume-20261020/operations/pricing-current-verification.json",
+  "rates": {
+    "vm_cpu": {
+      "usd": 3.22421e-05,
+      "unit": "vCPU-Seconds",
+      "sku": "XUD5YJB2ZMQJJ35N",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "vm_memory": {
+      "usd": 4.2688e-06,
+      "unit": "GB-Seconds",
+      "sku": "MG34DHGFP45YYNJN",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "snapshot_read": {
+      "usd": 0.0018548941,
+      "unit": "GB",
+      "sku": "H3HUP8ZDVZ7DKB5E",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "snapshot_write": {
+      "usd": 0.0046556039,
+      "unit": "GB",
+      "sku": "YX99S366PBV89MZ5",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "snapshot_storage": {
+      "usd": 0.0001333333,
+      "unit": "GB-Hours",
+      "sku": "KM998YGPCUMQ9BXY",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "lambda_compute": {
+      "usd": 1.33334e-05,
+      "unit": "Lambda-GB-Second",
+      "sku": "ZSE7CMBEBTMPH8ET",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "lambda_requests": {
+      "usd": 2e-07,
+      "unit": "Requests",
+      "sku": "AA4Q79463N2JQHZA",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "lambda_stream_bytes": {
+      "usd": 0.008,
+      "unit": "Processed-Gigabytes",
+      "sku": "SU5948MRY5A8GWNM",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "lambda_extra_tmp": {
+      "usd": 3.7e-08,
+      "unit": "GB-Seconds",
+      "sku": "8DSSBVMYVUE4A85P",
+      "publicationDate": "2026-10-14T17:19:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-northeast-1/index.json",
+      "sourceSha256": "b2dab0c5d70129ef669685a8f151beedad99b806c33053802aad608f90f80e06"
+    },
+    "ddb_read": {
+      "usd": 1.425e-07,
+      "unit": "ReadRequestUnits",
+      "sku": "TX6BW4TWG2FZQMPQ",
+      "publicationDate": "2026-09-11T12:44:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-northeast-1/index.json",
+      "sourceSha256": "d101ab571c4dcdd12cf74f3df278f8bd8809a37a51137f6497045fd25e28e7d3"
+    },
+    "ddb_write": {
+      "usd": 7.15e-07,
+      "unit": "WriteRequestUnits",
+      "sku": "HBK75W4NW4DYPFAC",
+      "publicationDate": "2026-09-11T12:44:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-northeast-1/index.json",
+      "sourceSha256": "d101ab571c4dcdd12cf74f3df278f8bd8809a37a51137f6497045fd25e28e7d3"
+    },
+    "ddb_storage": {
+      "usd": 0.285,
+      "unit": "GB-Mo",
+      "sku": "2HPSAWPXJ2JJJ6XY",
+      "publicationDate": "2026-09-11T12:44:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-northeast-1/index.json",
+      "sourceSha256": "d101ab571c4dcdd12cf74f3df278f8bd8809a37a51137f6497045fd25e28e7d3"
+    },
+    "ddb_pitr": {
+      "usd": 0.228,
+      "unit": "GB-Mo",
+      "sku": "ZZYBMDK8NF9E89RN",
+      "publicationDate": "2026-09-11T12:44:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-northeast-1/index.json",
+      "sourceSha256": "d101ab571c4dcdd12cf74f3df278f8bd8809a37a51137f6497045fd25e28e7d3"
+    },
+    "ddb_stream_read": {
+      "usd": 2.28e-07,
+      "unit": "Requests",
+      "sku": "3AEMTFQBUFRVM2WF",
+      "publicationDate": "2026-09-11T12:44:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-northeast-1/index.json",
+      "sourceSha256": "d101ab571c4dcdd12cf74f3df278f8bd8809a37a51137f6497045fd25e28e7d3"
+    },
+    "dsql_dpu": {
+      "usd": 1e-05,
+      "unit": "DPU",
+      "sku": "KKEFZWCUG3W2KAYV",
+      "publicationDate": "2026-09-11T12:45:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AuroraDSQL/current/ap-northeast-1/index.json",
+      "sourceSha256": "f89fbb7b768d36712cb4887122441c45c5bf8cf0168db0dd6596533ec98a98f3"
+    },
+    "dsql_storage": {
+      "usd": 0.4,
+      "unit": "GB-Month",
+      "sku": "JQ8P9RAR84XYTK3T",
+      "publicationDate": "2026-09-11T12:45:22Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AuroraDSQL/current/ap-northeast-1/index.json",
+      "sourceSha256": "f89fbb7b768d36712cb4887122441c45c5bf8cf0168db0dd6596533ec98a98f3"
+    },
+    "sqs": {
+      "usd": 4e-07,
+      "unit": "Requests",
+      "sku": "5Q2SBURHPCGERHBD",
+      "publicationDate": "2026-09-11T12:46:07Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSQueueService/current/ap-northeast-1/index.json",
+      "sourceSha256": "2be4dcff45a91b9cc39f49539db5405075d4d88d410cbaa3fff18413b7effd28"
+    },
+    "s3_storage": {
+      "usd": 0.025,
+      "unit": "GB-Mo",
+      "sku": "CCBFTMENTDWZHXHX",
+      "publicationDate": "2026-10-15T17:35:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-1/index.json",
+      "sourceSha256": "e6ce741835d974697f340b828be1741e3ef52615e4fbea444328cc7f74feb165"
+    },
+    "s3_put": {
+      "usd": 4.7e-06,
+      "unit": "Requests",
+      "sku": "XAKHUSC46NWC9PPM",
+      "publicationDate": "2026-10-15T17:35:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-1/index.json",
+      "sourceSha256": "e6ce741835d974697f340b828be1741e3ef52615e4fbea444328cc7f74feb165"
+    },
+    "s3_get": {
+      "usd": 3.7e-07,
+      "unit": "Requests",
+      "sku": "9C7873KU3ZQBD6BJ",
+      "publicationDate": "2026-10-15T17:35:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-1/index.json",
+      "sourceSha256": "e6ce741835d974697f340b828be1741e3ef52615e4fbea444328cc7f74feb165"
+    },
+    "cf_out": {
+      "usd": 0.114,
+      "unit": "GB",
+      "sku": "CME9BRJSS2F5PBYE",
+      "publicationDate": "2026-10-03T00:04:26Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "sourceSha256": "1884ba6955f9df19b7049951a6b3843323b32a2c31e3147b647ce2367f81d5b2"
+    },
+    "cf_https": {
+      "usd": 1.2e-06,
+      "unit": "Requests",
+      "sku": "EJZT492VM8J2VQTQ",
+      "publicationDate": "2026-10-03T00:04:26Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "sourceSha256": "1884ba6955f9df19b7049951a6b3843323b32a2c31e3147b647ce2367f81d5b2"
+    },
+    "cf_function": {
+      "usd": 1e-07,
+      "unit": "FunctionExecutions",
+      "sku": "QAZUUEJG8GARJCET",
+      "publicationDate": "2026-10-03T00:04:26Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudFront/current/index.json",
+      "sourceSha256": "1884ba6955f9df19b7049951a6b3843323b32a2c31e3147b647ce2367f81d5b2"
+    },
+    "log_ingest": {
+      "usd": 0.76,
+      "unit": "GB",
+      "sku": "CWB2GTZJXNX3TA6H",
+      "publicationDate": "2026-10-07T11:55:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-northeast-1/index.json",
+      "sourceSha256": "c2439229024a2c54fa990aa51eea2d5e865d240be0f7cf1a018f3419d792c8d4"
+    },
+    "log_store": {
+      "usd": 0.033,
+      "unit": "GB-Mo",
+      "sku": "42CVQU4BPES8AWHC",
+      "publicationDate": "2026-10-07T11:55:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-northeast-1/index.json",
+      "sourceSha256": "c2439229024a2c54fa990aa51eea2d5e865d240be0f7cf1a018f3419d792c8d4"
+    },
+    "metric": {
+      "usd": 0.3,
+      "unit": "Metrics",
+      "sku": "F96ZRPX8AM4T93NV",
+      "publicationDate": "2026-10-07T11:55:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-northeast-1/index.json",
+      "sourceSha256": "c2439229024a2c54fa990aa51eea2d5e865d240be0f7cf1a018f3419d792c8d4"
+    },
+    "alarm": {
+      "usd": 0.1,
+      "unit": "Alarms",
+      "sku": "FBMB6TVC844YGZ3J",
+      "publicationDate": "2026-10-07T11:55:40Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-northeast-1/index.json",
+      "sourceSha256": "c2439229024a2c54fa990aa51eea2d5e865d240be0f7cf1a018f3419d792c8d4"
+    },
+    "secret": {
+      "usd": 0.4,
+      "unit": "Secrets",
+      "sku": "GVA2ZKT9KD5RYX6P",
+      "publicationDate": "2026-09-11T12:46:10Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/ap-northeast-1/index.json",
+      "sourceSha256": "e8f9173a1d39593f4038f3065dc5083b8a6204c4c905d05746cf3b20c42d403b"
+    },
+    "secret_api": {
+      "usd": 5e-06,
+      "unit": "API Requests",
+      "sku": "JC68V52M47AA94EZ",
+      "publicationDate": "2026-09-11T12:46:10Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/ap-northeast-1/index.json",
+      "sourceSha256": "e8f9173a1d39593f4038f3065dc5083b8a6204c4c905d05746cf3b20c42d403b"
+    },
+    "cognito": {
+      "usd": 0.015,
+      "unit": "CognitoUserPoolsMAU",
+      "sku": "PVNJNQNM2RM23UTB",
+      "publicationDate": "2026-09-25T19:31:08Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCognito/current/ap-northeast-1/index.json",
+      "sourceSha256": "9bc3bd3288c1091308ddc35a2f4bcab9b8b47c7f86056190e80da96a6a0a7bf0"
+    },
+    "http_api": {
+      "usd": 1.29e-06,
+      "unit": "Requests",
+      "sku": "5TU3JKA59EGYZ8XY",
+      "publicationDate": "2026-10-13T00:30:44Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonApiGateway/current/ap-northeast-1/index.json",
+      "sourceSha256": "f20e07959a0d667d9839b56b2d678ce2e63b959b583458b70f77acf7c6ee76dc"
+    },
+    "ecr_storage": {
+      "usd": 0.1,
+      "unit": "GB-Mo",
+      "sku": "R5SQFH8FHUZV8GYE",
+      "publicationDate": "2026-09-11T12:44:25Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECR/current/ap-northeast-1/index.json",
+      "sourceSha256": "2cbb7656275521f843aa9cede4896cdd53cfe28c105d39902b68ccea509c0db3"
+    },
+    "internet_out": {
+      "usd": 0.114,
+      "unit": "GB",
+      "sku": "9ESU2G5WSY6FMZR3",
+      "publicationDate": "2026-09-16T13:22:08Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/index.json",
+      "sourceSha256": "469a0722700c443c79f913fcfb4646fcc7e120e22487f702634819fd0ec120c0"
+    },
+    "regional_transfer": {
+      "usd": 0.01,
+      "unit": "GB",
+      "sku": "HTRZFT9QFADACNMR",
+      "publicationDate": "2026-10-15T19:13:16Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-1/index.json",
+      "sourceSha256": "c3c15f9ceae7a24989090cf77624b7490267f7cf7825117f6252cec378e1a2cf"
+    },
+    "scheduler": {
+      "usd": 1.25e-06,
+      "unit": "Invocations",
+      "sku": "29C3758CBCYNXH8B",
+      "publicationDate": "2026-09-24T16:39:03Z",
+      "sourceUrl": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSEvents/current/ap-northeast-1/index.json",
+      "sourceSha256": "7835614c301fa5ad0030da5b0e4bab39dd60f7976fcebdba68a6071285fee404"
+    }
+  }
+}

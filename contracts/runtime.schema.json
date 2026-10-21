@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "maxSlots",
+    "permitsPerVm",
+    "apiPort",
+    "lifecyclePort",
+    "jweAllowedPorts",
+    "lambdaTimeoutSeconds",
+    "requestTimeoutSeconds",
+    "connectTimeoutSeconds",
+    "readTimeoutSeconds",
+    "drainBeforeExpirySeconds",
+    "permitLeaseSeconds",
+    "maximumDurationInSeconds",
+    "idleTimeoutSeconds",
+    "suspendedTimeoutSeconds",
+    "autoResume",
+    "readyTimeoutSeconds",
+    "validateTimeoutSeconds",
+    "runTimeoutSeconds",
+    "resumeTimeoutSeconds",
+    "suspendTimeoutSeconds",
+    "terminateTimeoutSeconds",
+    "provisioningWaitSeconds",
+    "jweLifetimeSeconds",
+    "jweRefreshBeforeExpirySeconds",
+    "maxBodyBytes",
+    "maxRunHookPayloadBytes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "maxSlots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "permitsPerVm": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+    },
+    "apiPort": {
+      "const": 8080
+    },
+    "lifecyclePort": {
+      "const": 8081
+    },
+    "jweAllowedPorts": {
+      "type": "array",
+      "items": {
+        "const": 8080
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "lambdaTimeoutSeconds": {
+      "const": 900
+    },
+    "requestTimeoutSeconds": {
+      "const": 840
+    },
+    "connectTimeoutSeconds": {
+      "const": 10
+    },
+    "readTimeoutSeconds": {
+      "const": 120
+    },
+    "drainBeforeExpirySeconds": {
+      "const": 960
+    },
+    "permitLeaseSeconds": {
+      "const": 960
+    },
+    "maximumDurationInSeconds": {
+      "const": 28800
+    },
+    "idleTimeoutSeconds": {
+      "const": 300
+    },
+    "suspendedTimeoutSeconds": {
+      "const": 1800
+    },
+    "autoResume": {
+      "const": true
+    },
+    "readyTimeoutSeconds": {
+      "const": 120
+    },
+    "validateTimeoutSeconds": {
+      "const": 120
+    },
+    "runTimeoutSeconds": {
+      "const": 30
+    },
+    "resumeTimeoutSeconds": {
+      "const": 30
+    },
+    "suspendTimeoutSeconds": {
+      "const": 30
+    },
+    "terminateTimeoutSeconds": {
+      "const": 30
+    },
+    "provisioningWaitSeconds": {
+      "const": 30
+    },
+    "jweLifetimeSeconds": {
+      "const": 900
+    },
+    "jweRefreshBeforeExpirySeconds": {
+      "const": 60
+    },
+    "maxBodyBytes": {
+      "const": 1048576
+    },
+    "maxRunHookPayloadBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4095
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Approved production MicroVM configuration; timeouts are coupled by fixed values"
+}

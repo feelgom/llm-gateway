@@ -1,0 +1,47 @@
+[
+  {
+    "orgId": "example", "alias": "bedrock-example", "provider": "bedrock",
+    "providerModelId": "REPLACE_WITH_VERIFIED_MODEL_ID",
+    "contextTokenCeiling": 1, "outputTokenCeiling": 1,
+    "maxInputMicrodollarsPerMillion": 0, "maxOutputMicrodollarsPerMillion": 0,
+    "maxFixedMicrodollars": 0, "maxRequestMicrodollars": 0,
+    "priceVersion": 1, "priceDate": "2026-10-16", "credentialReference": null,
+    "reasoningBoundVerified": false, "enabled": false, "version": 1
+  },
+  {
+    "orgId": "example", "alias": "openai-example", "provider": "openai",
+    "providerModelId": "REPLACE_WITH_VERIFIED_MODEL_ID",
+    "contextTokenCeiling": 1, "outputTokenCeiling": 1,
+    "maxInputMicrodollarsPerMillion": 0, "maxOutputMicrodollarsPerMillion": 0,
+    "maxFixedMicrodollars": 0, "maxRequestMicrodollars": 0,
+    "priceVersion": 1, "priceDate": "2026-10-16", "credentialReference": null,
+    "reasoningBoundVerified": false, "enabled": false, "version": 1
+  },
+  {
+    "orgId": "example", "alias": "anthropic-example", "provider": "anthropic",
+    "providerModelId": "REPLACE_WITH_VERIFIED_MODEL_ID",
+    "contextTokenCeiling": 1, "outputTokenCeiling": 1,
+    "maxInputMicrodollarsPerMillion": 0, "maxOutputMicrodollarsPerMillion": 0,
+    "maxFixedMicrodollars": 0, "maxRequestMicrodollars": 0,
+    "priceVersion": 1, "priceDate": "2026-10-16", "credentialReference": null,
+    "reasoningBoundVerified": false, "enabled": false, "version": 1
+  },
+  {
+    "orgId": "example", "alias": "gemini-example", "provider": "gemini",
+    "providerModelId": "REPLACE_WITH_VERIFIED_MODEL_ID",
+    "contextTokenCeiling": 1, "outputTokenCeiling": 1,
+    "maxInputMicrodollarsPerMillion": 0, "maxOutputMicrodollarsPerMillion": 0,
+    "maxFixedMicrodollars": 0, "maxRequestMicrodollars": 0,
+    "priceVersion": 1, "priceDate": "2026-10-16", "credentialReference": null,
+    "reasoningBoundVerified": false, "enabled": false, "version": 1
+  },
+  {
+    "orgId": "example", "alias": "openrouter-example", "provider": "openrouter",
+    "providerModelId": "REPLACE_WITH_VERIFIED_VENDOR/REPLACE_WITH_VERIFIED_MODEL_ID",
+    "contextTokenCeiling": 1, "outputTokenCeiling": 1,
+    "maxInputMicrodollarsPerMillion": 0, "maxOutputMicrodollarsPerMillion": 0,
+    "maxFixedMicrodollars": 0, "maxRequestMicrodollars": 0,
+    "priceVersion": 1, "priceDate": "2026-10-16", "credentialReference": null,
+    "reasoningBoundVerified": false, "enabled": false, "version": 1
+  }
+]

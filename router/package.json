@@ -1,0 +1,19 @@
+{
+  "name": "@llm-gateway/router",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src test",
+    "build": "esbuild src/handler.ts --bundle --platform=node --target=node24 --format=esm --banner:js='import { createRequire } from \"node:module\"; const require = createRequire(import.meta.url);' --outfile=dist/handler.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-lambda-microvms": "^3.1152.0",
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "@aws-sdk/client-secrets-manager": "^3.0.0"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "@types/aws-lambda": "^8.10.0" }
+}

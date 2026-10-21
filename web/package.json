@@ -1,0 +1,15 @@
+{
+  "name": "@llm-gateway/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src test",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "ky": "^1.14.0", "zod": "^4.0.0" },
+  "devDependencies": { "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "vite": "^7.0.0" }
+}

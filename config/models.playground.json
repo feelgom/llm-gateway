@@ -1,0 +1,58 @@
+{
+  "model": {
+    "orgId": "seed",
+    "alias": "gemini-default",
+    "provider": "gemini",
+    "providerModelId": "gemini-3.5-flash-lite",
+    "contextTokenCeiling": 1048576,
+    "outputTokenCeiling": 65536,
+    "maxInputMicrodollarsPerMillion": 540000,
+    "maxOutputMicrodollarsPerMillion": 4500000,
+    "maxFixedMicrodollars": 0,
+    "maxRequestMicrodollars": 1000000,
+    "priceVersion": 1,
+    "priceDate": "2026-10-16",
+    "credentialReference": "${GATEWAY_GEMINI_SECRET_ARN}",
+    "reasoningBoundVerified": true,
+    "enabled": false,
+    "version": 1,
+    "standardPricing": {
+      "inputMicrodollarsPerMillion": 300000,
+      "outputMicrodollarsPerMillion": 2500000,
+      "cachedInputMicrodollarsPerMillion": 30000
+    }
+  },
+  "verifiedAt": "2026-10-16T15:24:39.761Z",
+  "validUntil": "2026-11-15T15:24:39.761Z",
+  "sources": [
+    "https://ai.google.dev/gemini-api/docs/generate-content/thinking?hl=en#token-limits",
+    "https://ai.google.dev/gemini-api/docs/pricing?hl=en#gemini-3.5-flash-lite",
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite?hl=en",
+    "https://protobuf.dev/programming-guides/json/"
+  ],
+  "artifacts": {
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-2/official-pricing.txt": "46dcbfc54014e31d24bf29dfa884ee4f85ad5366e4958b31e13453f9c50526a5",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-2/official-generative-service.proto": "c64e082244f326e528d474d7b78834c2439bdc49811645aa3291dfb12d4499c3",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-2/official-protojson-full.txt": "a0ab97c78b9998a2b51c85a96dadf6625bec84de8f3961ae7c8f5ff201ddedbf",
+    "backend/src/llm_gateway/providers.py": "55683356cf94c203767b61cf30e1763697879ec1533af3615778615fabc0f5e5",
+    "backend/src/llm_gateway/provider_usage.py": "68bcb623cd28664259d7b7e3e7356e263bed4535364a4ccfd840a058fbbf85ea",
+    "backend/src/llm_gateway/catalog.py": "8e9361ea739621fac63e1d3145c6f1e963b8db6d4b6cad26eba310d4002d4c2b",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-4/sourceproof/gemini-output-bound.json": "3f3859ac92ec476c7be101b6653fc888e1cbaceb3dab130c13c6ddcea1076fa6",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-4/sourceproof/gemini.json": "0a39d86d5733f0c2dafbf664250336166d9e21a28d88a0b1765c67430b10c7ec",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-4/sourceproof/native-wire.xml": "85338c44cdcb4534c5d88bad3454c09bc1861b71ca94f18b968cc3160fbb54bf",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/task-4/sourceproof/native-tools.xml": "41842395b61ca82c2d31307c4766387ef3b2d4acbb42ee9a15d643fde72bef35",
+    "backend/src/llm_gateway/provider_credentials.py": "546703b7dfda51d599b2ade9f1bac3239596d204bd2f38f37092219b1210ef78",
+    "backend/src/llm_gateway/catalog_request.py": "87e74aebd2cf3a28b37d4c08204ec3976a319a3b2b781cd0e8c5da31bb3c0cc5",
+    "backend/uv.lock": "04bcc811c408766bc3adb3b80d520caa3cdc5ea7ca04508bda8d143bb7cae096",
+    "backend/src/llm_gateway/usage_settlement.py": "7049953ec3f7d2f5359d41cf8a79fcc20fd41864128d292983aab830e72e25f6",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/response-recovery-20261019/rollout/provider-regression-final.xml": "9d9d670c615e44c4291b473a5dd3834d0cb62c89fcfb4552496b7c261f61bb92",
+    ".omo/evidence/serverless-llm-gateway/minimum-deploy/response-recovery-20261019/rollout/provider-regression-final.log": "c4a79687aa688e045ff0b70b3429672229eeca9a8ad5e63bf22aaa9ba64843f7",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/bedrock-native/after-fix/source-hashes.json": "75568eaf72171d31baff16ff0b4eff0655f793b88f111c6366f1c7aa21dc0ed6",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/bedrock-native/after-fix/final-regression.xml": "fe60b9989c394faf2cef4a5ef525b40ff502af0d0cb3eb15cf6dee3b8af00801",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/bedrock-native/after-fix/final-regression.log": "853b75691ed0c8831751d59a3fee53fb8e1e010348495ee175b085b688c103d7",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/integrated-runner/all-local-02/source-files.json": "c5bc35f451800922160bdf58abedf447fbd5cc6d40a23c2db52e35b20316efb9",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/integrated-runner/kill-01/junit.xml": "b51ed0f6ab88111e8ec0395b3d49dfb6983afcd883ee6b10e518576cb16648df",
+    ".omo/evidence/serverless-llm-gateway/resume-20261020/bedrock-runtime-release/model-proof-rebinding.json": "fc30f5787c52492ecd2228f10f8c68794c6cfa535be6131727c01ad3d4684130"
+  },
+  "modelFingerprint": "ec9a95c05cb54ffb205fb0fb653b9b0fa4eb08e8be0cbd0f7c8ccde3594668f7"
+}

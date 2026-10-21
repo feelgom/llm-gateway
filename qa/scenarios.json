@@ -1,0 +1,28 @@
+{
+  "sdk-examples": { "status": "implemented", "task": 18, "description": "Execute exact Guide curl/Python/JavaScript examples against local Router/Gateway/native Gemini HTTP; verify settlement, zero retries and cleanup." },
+  "playground-minimum": { "status": "implemented", "task": 10, "description": "Real JWT admin to Node router/runtime/native provider HTTP and DDB/Postgres/S3 metadata chain; browser separately required." },
+  "playground-minimum-faults": { "status": "implemented", "task": 10, "description": "Cross-boundary revoked key, unknown reservation and sink recovery; synthetic external services." },
+  "lifecycle-hooks": { "status": "implemented", "task": 9, "description": "Production HTTP hooks and DynamoDB Local generation registration." },
+  "stale-generation-and-expired-connection": { "status": "implemented", "task": 9, "description": "Stale registration denial and runtime connection/credential recreation." },
+  "budget-reserve-settle": { "status": "implemented", "task": 8, "description": "Real DynamoDB atomic reservation, settlement, revisions and retention." },
+  "budget-last-balance-race": { "status": "implemented", "task": 8, "description": "Real DynamoDB 100 concurrent last-balance admissions and stale authority." },
+  "organization-lifecycle": { "status": "implemented", "task": 7, "description": "Real admin HTTP and DynamoDB Local organization lifecycle." },
+  "membership-revocation-race": { "status": "implemented", "task": 7, "description": "Real HTTP revocation and transactional authorization fences." },
+  "provider-stub-contract": {
+    "status": "implemented",
+    "task": 1,
+    "description": "Loopback provider fixture HTTP/SSE contract only; no gateway product routes."
+  },
+  "ui-shell": { "status": "implemented", "task": 6, "description": "Korean shell against explicit local identity/admin fixture; requires Ego browser assertions." },
+  "session-expired": { "status": "implemented", "task": 6, "description": "Session expiration and API error isolation using explicit local fixture." },
+  "all-local": {
+    "status": "implemented",
+    "task": 19,
+    "description": "Canonical CLI/backend suites plus source-bound same-space Ego receipt. Missing/skip/stale/incomplete evidence fails; Task19 acceptance remains incomplete."
+  },
+  "cross-boundary-faults": {
+    "status": "implemented",
+    "task": 19,
+    "description": "Execute canonical real reserved/dispatched SIGKILL, disconnect, settlement, revocation, duplicate sinks, stale generation and privacy suites."
+  }
+}
