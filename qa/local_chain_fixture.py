@@ -5,7 +5,7 @@ import os
 import socket
 import subprocess
 import time
-from collections.abc import Generator
+from collections.abc import Callable, Generator
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from functools import partial
@@ -13,6 +13,7 @@ from pathlib import Path
 
 import httpx
 import jwt
+import psycopg
 import pytest
 from anyio.from_thread import start_blocking_portal
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -20,6 +21,7 @@ from llm_gateway.admin import create_app
 from llm_gateway.admin_models import KeyCreated
 from llm_gateway.admin_store import AdminStore
 from llm_gateway.auth import CognitoVerifier
+from llm_gateway.dsql import UsageStore
 from llm_gateway.serve import HOOK_PREFIX, applications
 from pydantic import SecretStr
 from tests.integration.gateway_fixture import FixtureSecrets, ReadyServer
@@ -37,7 +39,7 @@ class Chain:
 
 
 @pytest.fixture
-def chain(pipeline: Pipeline, tmp_path: Path) -> Generator[Chain]:
+def chain(pipeline: Pipeline, database_url: str, tmp_path: Path) -> Generator[Chain]:
     fixture, ledger, *_ = pipeline
     signing = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     verifier = CognitoVerifier(
@@ -56,10 +58,24 @@ def chain(pipeline: Pipeline, tmp_path: Path) -> Generator[Chain]:
         algorithm="RS256",
         headers={"kid": "local"},
     )
+
+    def reader[T](query: Callable[..., T]) -> Callable[..., T]:
+        """Production's per-call reader role; only the DSQL IAM login is replaced."""
+
+        def read(*arguments: object) -> T:
+            with psycopg.connect(database_url, autocommit=True) as connection:
+                connection.execute("SET ROLE gateway_admin_reader")
+                return query(UsageStore(connection), *arguments)
+
+        return read
+
     admin = create_app(
         AdminStore(fixture.control, ledger.client, fixture.ledger.name),
         verifier.verify,
         lambda _subject: None,
+        usage=reader(UsageStore.query_usage),
+        usage_summary=reader(UsageStore.summarize),
+        audit=reader(UsageStore.query_audit),
     )
     api, hooks = applications(fixture.lifecycle)
     servers, futures, sockets, urls = [], [], [], []
