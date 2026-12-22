@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Event
 
@@ -77,6 +77,53 @@ def test_success_chain(
     event = observe(chain, response.headers["x-request-id"], "success")
     assert event.status == "settled"
     assert event.known_cost == 12
+
+
+def test_success_admin_usage_and_audit(chain: Chain, wire: ProviderAPIStub) -> None:
+    # Given: a fresh chain whose worker has projected nothing into SQL yet.
+    now = datetime.now(UTC)
+    window = {
+        "from": (now - timedelta(days=1)).isoformat(),
+        "to": (now + timedelta(days=1)).isoformat(),
+    }
+    base = "/admin/organizations/fixture"
+    summary = chain.admin.get(base + "/usage", params=window)
+    assert summary.status_code == 200, summary.text
+    assert summary.json()["requestCount"] == 0
+    assert summary.json()["knownCostMicrodollars"] is None
+    assert summary.json()["daily"] == []
+    for path in ("/usage/requests", "/audit"):
+        page = chain.admin.get(base + path, params=window)
+        assert page.status_code == 200, page.text
+        assert page.json() == {"items": [], "nextCursor": None}
+    # When: one real completion settles and relay/worker project the outbox.
+    response = chain.public.post("/v1/chat/completions", json=body())
+    assert response.status_code == 200
+    event = observe(chain, response.headers["x-request-id"], "admin-usage")
+    # Then: the readers behind the dashboard and usage pages return those rows.
+    summary = chain.admin.get(base + "/usage", params=window)
+    assert summary.status_code == 200, summary.text
+    assert summary.json()["requestCount"] == 1
+    assert summary.json()["unknownCount"] == 0
+    assert summary.json()["knownCostMicrodollars"] == 12
+    assert [day["requestCount"] for day in summary.json()["daily"]] == [1]
+    requests = chain.admin.get(base + "/usage/requests", params=window)
+    assert requests.status_code == 200, requests.text
+    assert [
+        (item["requestId"], item["attemptId"], item["status"], item["knownCost"])
+        for item in requests.json()["items"]
+    ] == [(event.request_id, event.attempt_id, "settled", 12)]
+    audit = chain.admin.get(base + "/audit", params=window)
+    assert audit.status_code == 200, audit.text
+    assert [
+        (item["action"], item["targetId"], item["actorUserSub"])
+        for item in audit.json()["items"]
+    ] == [("key_created", chain.key.key_id, "user")]
+    assert len(wire.records) == 1
+    # And: the reads run as production's reader role; pipeline re-grants it per test.
+    chain.pipeline[3].execute("REVOKE SELECT ON usage_events FROM gateway_admin_reader")
+    summary = chain.admin.get(base + "/usage", params=window)
+    assert summary.status_code == 503, summary.text
 
 
 def test_fault_revoked_key(chain: Chain, wire: ProviderAPIStub) -> None:
