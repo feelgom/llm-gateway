@@ -53,7 +53,14 @@ def main() -> int:
                     "owned service did not stop; containers retained for investigation"
                 )
             time.sleep(0.1)
-        subprocess.run([*COMPOSE, "down"], check=True, timeout=60)
+        try:
+            subprocess.run([*COMPOSE, "down"], check=True, timeout=60)
+        except subprocess.SubprocessError:
+            raise SystemExit(
+                "owned service stopped but compose down failed; containers may remain"
+                " and owned state is retained; once Docker is reachable, run"
+                " local-down again"
+            ) from None
         Path(state["evidence"], "service-cleanup.json").write_text(
             json.dumps(
                 {"pid": state["pid"], "processExited": True, "composeDownExit": 0}
@@ -67,6 +74,9 @@ def main() -> int:
         raise LocalServiceError(
             "invalid action or existing owned state; run local-down first"
         )
+    node = subprocess.check_output(["node", "--version"], text=True, timeout=10).strip()
+    if not node.startswith("v24."):
+        raise SystemExit(f"Expected Node 24.x, got {node}; no containers started")
     evidence = (
         Path(
             os.environ.get("E", str(ROOT / ".omo/evidence/local-chain-service"))
